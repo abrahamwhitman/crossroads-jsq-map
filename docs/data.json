@@ -1,0 +1,162 @@
+[
+  {
+    "id": "stanley-theatre",
+    "name": "Stanley Theatre / Assembly Hall",
+    "lat": 40.73344589954493,
+    "lng": -74.06264323049244,
+    "address": "2932 John F. Kennedy Blvd, Jersey City, NJ 07306",
+    "description": "Movie theatre turned to Jehovah's Witnesses Assembly Hall.",
+    "decade_established": "1920",
+    "status": "altered",
+    "notes": "",
+    "media": []
+  },
+  {
+    "id": "loews-theatre",
+    "name": "Loew's Jersey Theatre",
+    "lat": 40.73251215242629,
+    "lng": -74.06466200743324,
+    "address": "54 Journal Square Plaza, Jersey City, NJ 07306",
+    "description": "Movie theatre, closed, then refurbished, opening in Fall 2026.",
+    "decade_established": "1920",
+    "status": "standing",
+    "notes": "https://en.wikipedia.org/wiki/Loew%27s_State_Theatre_(New_York_City)",
+    "media": [
+      {
+        "media_id": "m004",
+        "type": "audio",
+        "date_depicted": "",
+        "decade": "1980s",
+        "caption": "Gilda Reyes on seeing movies at the Loew's in the 1980s.",
+        "speaker": "Gilda Reyes",
+        "interview_date": "2023-12-18",
+        "file": "audio/Reyes_Loews_ET.mp3",
+        "full_interview_url": "https://aviary.hudsonoralhistory.org/collections/3040/collection_resources/136911",
+        "credit": "Hudson Oral History Project"
+      },
+      {
+        "media_id": "m005",
+        "type": "photo",
+        "date_depicted": "1960",
+        "decade": "1960s",
+        "caption": "Loew's Theatre in 1960 showing \"House of Usher\" starring Vincent Price.",
+        "speaker": "",
+        "interview_date": "",
+        "file": "images/loewstheatre-1960.jpg",
+        "full_interview_url": "",
+        "credit": ""
+      },
+      {
+        "media_id": "m0b39a2",
+        "type": "photo",
+        "date_depicted": "2019",
+        "decade": "2010s",
+        "caption": "View from the stage of Loew\u2019s Jersey Theatre after extensive renovation by the volunteer group Friends of the Loews to remove the walls that for many years had divided the classic theatre into a triplex.",
+        "speaker": "",
+        "interview_date": "",
+        "file": "images/loews-restored2019.jpg",
+        "full_interview_url": "",
+        "credit": "Friends of the Loews (Flickr)"
+      },
+      {
+        "media_id": "m003",
+        "type": "audio",
+        "date_depicted": "",
+        "decade": "1960s",
+        "caption": "Clip from interview with Michael Ricciordone.",
+        "speaker": "Michael Ricciordone",
+        "interview_date": "2024-02-26",
+        "file": "audio/Ricciordone_Loews_awe.mp3",
+        "full_interview_url": "https://aviary.hudsonoralhistory.org/collections/3040/collection_resources/146456",
+        "credit": "Hudson Oral History Project",
+        "notes": ""
+      }
+    ]
+  },
+  {
+    "id": "state-theatre",
+    "name": "State Theatre",
+    "lat": 40.73151989,
+    "lng": -74.06540126,
+    "address": "2854 Kennedy Blvd, Jersey City, NJ 07306",
+    "description": "Movie theatre, closed in 1977.",
+    "decade_established": "1922",
+    "status": "demolished",
+    "notes": "https://cinematreasures.org/theaters/1630",
+    "media": [
+      {
+        "media_id": "m002",
+        "type": "photo",
+        "date_depicted": "1930",
+        "decade": "1930s",
+        "caption": "State Theatre in the early 1930s.",
+        "speaker": "",
+        "interview_date": "",
+        "file": "images/state-1930.jpg",
+        "full_interview_url": "",
+        "credit": "Jersey Room, JCPL"
+      }
+    ]
+  },
+  {
+    "id": "canton-tea-house",
+    "name": "Canton Tea House",
+    "lat": 40.7303419,
+    "lng": -74.06458271,
+    "address": "918 Bergen Ave, Jersey City, NJ 07306",
+    "description": "Popular Chinese restaurant, closed in 2004. Occupied by a gym for many years. Unoccupied as of 2026.",
+    "decade_established": "1928",
+    "status": "closed",
+    "notes": "https://infoweb.newsbank.com/apps/news/openurl?ctx_ver=z39.88-2004&rft_id=info%3Asid/infoweb.newsbank.com&svc_dat=AWNB&req_dat=51B0B75177384AD09BFCF1FBC95C5244&rft_val_format=info%3Aofi/fmt%3Akev%3Amtx%3Actx&rft_dat=document_id%3Anews%252F105E89608B167CCD",
+    "media": [
+      {
+        "media_id": "m001",
+        "type": "photo",
+        "date_depicted": "2004-10-23",
+        "decade": "2000s",
+        "caption": "Jersey Journal story on Canton's closing.",
+        "speaker": "",
+        "interview_date": "",
+        "file": "images/canton-2004.jpg",
+        "full_interview_url": "",
+        "credit": "Jersey Journal / Ken Wessler's scrapbook"
+      }
+    ]
+  },
+  {
+    "id": "plaza-hotel",
+    "name": "Plaza Hotel",
+    "lat": 40.73038722,
+    "lng": -74.06329167,
+    "address": "91 Sip Avenue (SE corner of Sip and Enos Place), Jersey City, NJ",
+    "description": "Historic hotel, altered in 2006 and converted to senior housing.",
+    "decade_established": "1924",
+    "status": "altered",
+    "notes": "https://njcu.libguides.com/hotelplaza",
+    "media": []
+  },
+  {
+    "id": "earle-hotel",
+    "name": "Earle Hotel",
+    "lat": 40.73054623,
+    "lng": -74.06192059,
+    "address": "57 Sip Ave, Jersey City, NJ 07306",
+    "description": "Historic hotel, converted to apartments.",
+    "decade_established": "1940",
+    "status": "altered",
+    "notes": "https://www.apartments.com/57-sip-ave-jersey-city-nj/yw0jr9s/",
+    "media": []
+  },
+  {
+    "id": "holland-hotel",
+    "name": "Holland Hotel",
+    "lat": 40.73110857,
+    "lng": -74.06483492,
+    "address": "8\u20139 Journal Square Plaza, Jersey City, NJ 07306",
+    "description": "Originally the Carrel Hotel, then the Holland Hotel, later converted to apartments.",
+    "decade_established": "1910",
+    "status": "altered",
+    "notes": "https://www.nytimes.com/1933/03/31/archives/new-yorkers-deal-in-jersey-realty-jersey-city-apartment-house.html?smid=url-share",
+    "media": []
+  }
+]

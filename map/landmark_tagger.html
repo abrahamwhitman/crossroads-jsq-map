@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landmark Tagger — Oral History Project</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f0ece8;
+      color: #222;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-size: 14px;
+    }
+
+    header {
+      background: #1a1a1a;
+      color: #e8e0d5;
+      padding: 12px 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    header h1 { font-size: 1rem; font-weight: 600; }
+
+    header nav { display: flex; gap: 16px; margin-left: auto; }
+    header a { color: #999; font-size: 0.8rem; text-decoration: none; }
+    header a:hover { color: #ccc; }
+
+    #app { display: flex; flex: 1; overflow: hidden; }
+
+    /* ---- Landmark list ---- */
+    #list-panel {
+      width: 280px;
+      flex-shrink: 0;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #list-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #list-header span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #888;
+    }
+
+    #add-btn {
+      background: #1a4fa0;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #add-btn:hover { background: #163f82; }
+
+    #landmark-list { overflow-y: auto; flex: 1; }
+
+    .lm-item {
+      padding: 10px 14px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0ece8;
+      transition: background 0.1s;
+    }
+
+    .lm-item:hover { background: #f8f5f2; }
+    .lm-item.active { background: #e8f0fb; }
+
+    .lm-name {
+      font-size: 0.85rem;
+      color: #222;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .lm-item.active .lm-name { color: #1a4fa0; font-weight: 500; }
+
+    .lm-meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .status-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .status-standing  { background: #d4edda; color: #276843; }
+    .status-demolished { background: #f8d7da; color: #7d2128; }
+    .status-altered   { background: #fff3cd; color: #7a5c00; }
+
+    .media-count {
+      font-size: 0.7rem;
+      color: #aaa;
+    }
+
+    /* ---- Detail panel ---- */
+    #detail-panel {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 32px;
+    }
+
+    #empty-state {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    #form-wrapper { display: none; max-width: 600px; }
+
+    .form-mode-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .form-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #111;
+    }
+
+    .field-group { margin-bottom: 16px; }
+
+    .field-group label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #777;
+      margin-bottom: 5px;
+    }
+
+    .field-group label .hint {
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 0.7rem;
+      color: #aaa;
+      margin-left: 6px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: #222;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      outline: none;
+      border-color: #4a7fc1;
+    }
+
+    .field-group input[readonly] {
+      background: #f5f5f5;
+      color: #666;
+      cursor: default;
+    }
+
+    .field-group textarea {
+      resize: vertical;
+      min-height: 90px;
+      line-height: 1.5;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e0dbd5;
+    }
+
+    #save-btn {
+      background: #1a4fa0;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 9px 24px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #save-btn:hover { background: #163f82; }
+    #save-btn:disabled { background: #aaa; cursor: default; }
+
+    #delete-btn {
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      color: #666;
+      cursor: pointer;
+      margin-left: auto;
+    }
+
+    #delete-btn:hover { border-color: #c00; color: #c00; }
+    #delete-btn.hidden { display: none; }
+
+    #status-msg { font-size: 0.8rem; color: #2e7d32; }
+    #status-msg.error { color: #c00; }
+
+    #loading {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Landmark Tagger</h1>
+  <nav>
+    <a href="/media_tagger">Media Tagger</a>
+    <a href="/">← Back to map</a>
+  </nav>
+</header>
+
+<div id="loading">Loading landmarks…</div>
+
+<div id="app">
+  <div id="list-panel">
+    <div id="list-header">
+      <span>Landmarks</span>
+      <button id="add-btn">+ Add</button>
+    </div>
+    <div id="landmark-list"></div>
+  </div>
+
+  <div id="detail-panel">
+    <div id="empty-state">Select a landmark to edit it, or click Add to create one.</div>
+
+    <div id="form-wrapper">
+      <div class="form-mode-label" id="form-mode-label"></div>
+      <div class="form-title" id="form-title"></div>
+
+      <div class="field-group">
+        <label>ID / Slug <span class="hint">unique key, no spaces — used internally to link media</span></label>
+        <input type="text" id="f-id" placeholder="e.g. corner-grocery">
+      </div>
+
+      <div class="field-group">
+        <label>Name</label>
+        <input type="text" id="f-name" placeholder="Public display name">
+      </div>
+
+      <div class="field-group">
+        <label>Coordinates <span class="hint">paste lat, lng from Google Maps (right-click → copy)</span></label>
+        <input type="text" id="f-coords" placeholder="e.g. 40.7339, -74.0599">
+      </div>
+
+      <div class="field-group">
+        <label>Address</label>
+        <input type="text" id="f-address" placeholder="Street address for display">
+      </div>
+
+      <div class="field-group">
+        <label>Description</label>
+        <textarea id="f-description" placeholder="2–4 sentences of public-facing historical context…"></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label>Established <span class="hint">exact year or decade, e.g. 1923 or 1920s</span></label>
+          <input type="text" id="f-decade" placeholder="e.g. 1923 or 1920s">
+        </div>
+        <div class="field-group">
+          <label>Status</label>
+          <select id="f-status">
+            <option value="standing">Standing</option>
+            <option value="demolished">Demolished</option>
+            <option value="altered">Altered</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group" style="margin-top:8px">
+        <label>Notes <span class="hint">internal reference only — not shown on the map</span></label>
+        <textarea id="f-notes" placeholder="Source details, research leads, questions to follow up…"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button id="save-btn">Save</button>
+        <span id="status-msg"></span>
+        <button id="delete-btn" class="hidden">Delete landmark</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let landmarks = [];
+  let activeId = null;  // null = new
+  let isNew = false;
+
+  async function init() {
+    landmarks = await fetch('/api/landmarks').then(r => r.json());
+    renderList();
+    document.getElementById('loading').remove();
+  }
+
+  function mediaCount(lm) {
+    return (lm.media || []).length;
+  }
+
+  function renderList() {
+    const container = document.getElementById('landmark-list');
+    container.innerHTML = '';
+    landmarks.forEach(lm => {
+      const el = document.createElement('div');
+      el.className = 'lm-item' + (activeId === lm.id ? ' active' : '');
+      el.innerHTML = `
+        <div class="lm-name">${lm.name}</div>
+        <div class="lm-meta">
+          <span class="status-tag status-${lm.status}">${lm.status}</span>
+          <span class="media-count">${mediaCount(lm)} media item${mediaCount(lm) !== 1 ? 's' : ''}</span>
+        </div>
+      `;
+      el.addEventListener('click', () => selectLandmark(lm));
+      container.appendChild(el);
+    });
+  }
+
+  function selectLandmark(lm) {
+    activeId = lm.id;
+    isNew = false;
+    renderList();
+    showForm(lm);
+  }
+
+  function showForm(lm) {
+    document.getElementById('empty-state').style.display = 'none';
+    document.getElementById('form-wrapper').style.display = 'block';
+
+    const isNewForm = !lm.id;
+    document.getElementById('form-mode-label').textContent = isNewForm ? 'New landmark' : 'Editing';
+    document.getElementById('form-title').textContent = lm.name || 'Untitled landmark';
+
+    const idField = document.getElementById('f-id');
+    idField.value = lm.id || '';
+    idField.readOnly = !isNewForm;
+
+    document.getElementById('f-name').value = lm.name || '';
+    document.getElementById('f-coords').value = (lm.lat != null && lm.lng != null) ? `${lm.lat}, ${lm.lng}` : '';
+    document.getElementById('f-address').value = lm.address || '';
+    document.getElementById('f-description').value = lm.description || '';
+    document.getElementById('f-decade').value = lm.decade_established || '';
+    document.getElementById('f-status').value = lm.status || 'standing';
+    document.getElementById('f-notes').value = lm.notes || '';
+
+    const deleteBtn = document.getElementById('delete-btn');
+    deleteBtn.classList.toggle('hidden', isNewForm);
+
+    clearStatus();
+
+    // Update title live as name is typed (new form only)
+    document.getElementById('f-name').oninput = () => {
+      if (isNew) {
+        document.getElementById('form-title').textContent =
+          document.getElementById('f-name').value || 'Untitled landmark';
+        // Auto-suggest slug from name
+        if (!idField.readOnly && !idField.dataset.manuallyEdited) {
+          idField.value = document.getElementById('f-name').value
+            .toLowerCase().trim()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, '');
+        }
+      }
+    };
+    idField.oninput = () => { idField.dataset.manuallyEdited = '1'; };
+  }
+
+  function clearStatus() {
+    const msg = document.getElementById('status-msg');
+    msg.textContent = '';
+    msg.className = '';
+  }
+
+  function setStatus(text, isError = false) {
+    const msg = document.getElementById('status-msg');
+    msg.textContent = text;
+    msg.className = isError ? 'error' : '';
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    return res.json();
+  }
+
+  document.getElementById('add-btn').addEventListener('click', () => {
+    activeId = null;
+    isNew = true;
+    renderList();
+    const idField = document.getElementById('f-id');
+    idField.dataset.manuallyEdited = '';
+    showForm({});
+    idField.readOnly = false;
+    document.getElementById('f-name').focus();
+  });
+
+  document.getElementById('save-btn').addEventListener('click', async () => {
+    const coordsRaw = document.getElementById('f-coords').value.trim();
+    const coordsParts = coordsRaw.split(',').map(s => s.trim());
+    const body = {
+      id: document.getElementById('f-id').value.trim(),
+      name: document.getElementById('f-name').value.trim(),
+      lat: coordsParts[0] || '',
+      lng: coordsParts[1] || '',
+      address: document.getElementById('f-address').value.trim(),
+      description: document.getElementById('f-description').value.trim(),
+      decade_established: document.getElementById('f-decade').value.trim(),
+      status: document.getElementById('f-status').value,
+      notes: document.getElementById('f-notes').value.trim(),
+    };
+
+    if (!body.id) return setStatus('ID / Slug is required.', true);
+    if (!body.name) return setStatus('Name is required.', true);
+    if (!body.lat || !body.lng) return setStatus('Coordinates are required — paste both values from Google Maps.', true);
+
+    document.getElementById('save-btn').disabled = true;
+    clearStatus();
+
+    const data = await post('/api/save_landmark', body);
+    document.getElementById('save-btn').disabled = false;
+
+    if (data.ok) {
+      // Refresh landmark list
+      landmarks = await fetch('/api/landmarks').then(r => r.json());
+      activeId = body.id;
+      isNew = false;
+      renderList();
+      // Re-show with readonly id
+      const saved = landmarks.find(lm => lm.id === body.id);
+      if (saved) showForm(saved);
+      setStatus('Saved.');
+      setTimeout(clearStatus, 2500);
+    } else {
+      setStatus(data.error || 'Save failed.', true);
+    }
+  });
+
+  document.getElementById('delete-btn').addEventListener('click', async () => {
+    const lm = landmarks.find(l => l.id === activeId);
+    if (!lm) return;
+    const count = mediaCount(lm);
+    if (count > 0) {
+      setStatus(`Cannot delete — this landmark has ${count} media item${count !== 1 ? 's' : ''}. Remove them in Media Tagger first.`, true);
+      return;
+    }
+    if (!confirm(`Delete "${lm.name}"? This cannot be undone.`)) return;
+
+    const data = await post('/api/delete_landmark', { id: activeId });
+    if (data.ok) {
+      landmarks = await fetch('/api/landmarks').then(r => r.json());
+      activeId = null;
+      renderList();
+      document.getElementById('form-wrapper').style.display = 'none';
+      document.getElementById('empty-state').style.display = '';
+    } else {
+      setStatus(data.error || 'Delete failed.', true);
+    }
+  });
+
+  init();
+</script>
+</body>
+</html>
